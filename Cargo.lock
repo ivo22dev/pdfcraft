@@ -6691,6 +6691,22 @@ name = "pdfcraft-geom"
 version = "0.23.1"
 
 [[package]]
+name = "pdfcraft-headless-wasm"
+version = "0.23.1"
+dependencies = [
+ "getrandom 0.4.3",
+ "pdfcraft-cos",
+ "pdfcraft-edit",
+ "pdfcraft-optimize",
+ "pdfcraft-organize",
+ "pdfcraft-redact",
+ "pdfcraft-render",
+ "png 0.18.1",
+ "serde_json",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "pdfcraft-js"
 version = "0.23.1"
 dependencies = [
