@@ -1,0 +1,28 @@
+name: Build PdfCraft headless WASM
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen-cli@0.2.129
+      - run: cargo build --release --target wasm32-unknown-unknown -p pdfcraft-headless-wasm
+        env:
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: s
+          CARGO_PROFILE_RELEASE_LTO: thin
+      - run: wasm-bindgen --target web --out-dir dist target/wasm32-unknown-unknown/release/pdfcraft_headless_wasm.wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdfcraft-headless-wasm
+          path: dist/
+          if-no-files-found: error
